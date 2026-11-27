@@ -1,92 +1,76 @@
 #include <zephyr/kernel.h>
-#include <zephyr/device.h>
-#include <zephyr/devicetree.h>
-#include <zephyr/drivers/gpio.h>
 #include <zephyr/logging/log.h>
 
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
-#include <zmk/ble.h>
 #include <zmk/event_manager.h>
 #include <zmk/events/ble_active_profile_changed.h>
+#include <zmk/rgb_underglow.h>
 
-#define LED_NODE_R DT_ALIAS(ledred)
-#define LED_NODE_G DT_ALIAS(ledgreen)
-#define LED_NODE_B DT_ALIAS(ledblue)
+#define FLASH_TIMEOUT_MS 1500 // Auto-off/restore time (1.5s)
+#define INDICATOR_BRI 35      // Brightness (0-100)
+#define DEFAULT_EFFECT 2      // 2 = Spectrum (all LEDs cycle), 3 = Swirl (rainbow wave)
 
-#define LED_TIMEOUT_S 3 // Auto-off timeout (3 seconds)
+static bool was_on_before_indicator = false;
+static struct zmk_led_hsb prev_color;
+static bool indicator_active = false;
 
-#if !DT_NODE_HAS_STATUS(LED_NODE_R, okay) || !DT_NODE_HAS_STATUS(LED_NODE_G, okay) || !DT_NODE_HAS_STATUS(LED_NODE_B, okay)
-#error "Unsupported board: led devicetree alias is not defined"
-#endif
-
-#define RED 0
-#define GREEN 1
-#define BLUE 2
-
-static const struct gpio_dt_spec LED_R = GPIO_DT_SPEC_GET(LED_NODE_R, gpios);
-static const struct gpio_dt_spec LED_G = GPIO_DT_SPEC_GET(LED_NODE_G, gpios);
-static const struct gpio_dt_spec LED_B = GPIO_DT_SPEC_GET(LED_NODE_B, gpios);
-
-void reset_leds() {
-    gpio_pin_configure_dt(&LED_R, GPIO_DISCONNECTED);
-    gpio_pin_configure_dt(&LED_G, GPIO_DISCONNECTED);
-    gpio_pin_configure_dt(&LED_B, GPIO_DISCONNECTED);
+static void set_underglow_color(uint16_t h, uint8_t s, uint8_t b) {
+    struct zmk_led_hsb color = { .h = h, .s = s, .b = b };
+    if (!indicator_active) {
+        zmk_rgb_underglow_get_state(&was_on_before_indicator);
+        prev_color = zmk_rgb_underglow_calc_brt(0);
+        indicator_active = true;
+    }
+    zmk_rgb_underglow_select_effect(0); // 0 = Solid color for indicator flash
+    zmk_rgb_underglow_set_hsb(color);
+    zmk_rgb_underglow_on();
 }
 
-void set_led_rgb(bool r, bool g, bool b) {
-    reset_leds(); // Ensure all LEDs are off before setting the desired color
-    if (r) {
-        gpio_pin_configure_dt(&LED_R, GPIO_OUTPUT_LOW); // Drive LOW = ON
-    }
-    if (g) {
-        gpio_pin_configure_dt(&LED_G, GPIO_OUTPUT_LOW); // Drive LOW = ON
-    }
-    if (b) {
-        gpio_pin_configure_dt(&LED_B, GPIO_OUTPUT_LOW); // Drive LOW = ON
+static void restore_underglow(void) {
+    if (indicator_active) {
+        zmk_rgb_underglow_set_hsb(prev_color);
+        zmk_rgb_underglow_select_effect(DEFAULT_EFFECT);
+        if (!was_on_before_indicator) {
+            zmk_rgb_underglow_off();
+        }
+        indicator_active = false;
     }
 }
 
- void led_work_handler(struct k_work *work) { reset_leds(); }
- 
- K_WORK_DEFINE(led_work, led_work_handler);
- 
- void led_expiry_function() { k_work_submit(&led_work); }
- 
- K_TIMER_DEFINE(led_timer, led_expiry_function, NULL);
+static void ug_work_handler(struct k_work *work) {
+    restore_underglow();
+}
 
-int led_listener(const zmk_event_t *eh) {
+K_WORK_DEFINE(ug_work, ug_work_handler);
+
+static void ug_timer_expiry(struct k_timer *timer) {
+    k_work_submit(&ug_work);
+}
+
+K_TIMER_DEFINE(ug_timer, ug_timer_expiry, NULL);
+
+static int led_listener(const zmk_event_t *eh) {
     const struct zmk_ble_active_profile_changed *profile_ev = as_zmk_ble_active_profile_changed(eh);
     if (!profile_ev) {
         return ZMK_EV_EVENT_BUBBLE;
     }
-    k_timer_stop(&led_timer);
+
+    k_timer_stop(&ug_timer);
     switch (profile_ev->index) {
-        case 0:
-            set_led_rgb(true, false, false); // Red
-            break;
-        case 1:
-            set_led_rgb(false, true, false); // Green
-            break;
-        case 2:
-            set_led_rgb(false, false, true); // Blue
-            break;
-        case 3:
-            set_led_rgb(true, true, false); // Yellow
-            break;
-        case 4:
-            set_led_rgb(true, false, true); // Magenta
-            break;
-        default:
-            reset_leds();
-            break;
+        case 0: set_underglow_color(120, 100, INDICATOR_BRI); break; // Green (Default)
+        case 1: set_underglow_color(240, 100, INDICATOR_BRI); break; // Blue
+        case 2: set_underglow_color(60,  100, INDICATOR_BRI); break; // Yellow
+        case 3: set_underglow_color(300, 100, INDICATOR_BRI); break; // Magenta
+        case 4: set_underglow_color(0,   100, INDICATOR_BRI); break; // Red
+        default: restore_underglow(); return ZMK_EV_EVENT_BUBBLE;
     }
-     k_timer_start(&led_timer, K_SECONDS(LED_TIMEOUT_S), K_NO_WAIT);
- 
+    k_timer_start(&ug_timer, K_MSEC(FLASH_TIMEOUT_MS), K_NO_WAIT);
+
     return ZMK_EV_EVENT_BUBBLE;
 }
 
-ZMK_LISTENER(led_output_status, led_listener)
+ZMK_LISTENER(led_output_status, led_listener);
 #if defined(CONFIG_ZMK_BLE)
-    ZMK_SUBSCRIPTION(led_output_status, zmk_ble_active_profile_changed);
+ZMK_SUBSCRIPTION(led_output_status, zmk_ble_active_profile_changed);
 #endif
