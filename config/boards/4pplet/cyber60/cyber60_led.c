@@ -7,7 +7,7 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #include <zmk/events/ble_active_profile_changed.h>
 #include <zmk/rgb_underglow.h>
 
-#define FLASH_TIMEOUT_MS 1500 // Auto-off/restore time (1.5s)
+#define FLASH_TIMEOUT_MS 3000 // Auto-off/restore time (3s, changing to match the stock caps lock led setup)
 #define INDICATOR_BRI 35      // Brightness (0-100)
 #define DEFAULT_EFFECT 2      // 2 = Spectrum (all LEDs cycle), 3 = Swirl (rainbow wave)
 
