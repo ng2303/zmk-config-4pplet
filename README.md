@@ -1,6 +1,6 @@
 # zmk-config-4pplet
 
-ZMK-config for the cyber60 60% PCB, this is for my personal Cyber60 builds (Blue Alps C2, Hotswap MX E)
+ZMK-config for the cyber60 60% PCB, this is for my Hotswap MX version E1 Cyber60 PCB
 
 To remake if we need to sync more updates, main edits are (as of 9/21/26)
  - Change the kconfig.deconfig for rev C to have name as Blue Alps
