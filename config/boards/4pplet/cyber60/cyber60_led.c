@@ -63,19 +63,19 @@ int led_listener(const zmk_event_t *eh) {
     k_timer_stop(&led_timer);
     switch (profile_ev->index) {
         case 0:
-            set_led_rgb(true, false, false); // Red
-            break;
-        case 1:
             set_led_rgb(false, true, false); // Green
             break;
-        case 2:
+        case 1:
             set_led_rgb(false, false, true); // Blue
             break;
-        case 3:
+        case 2:
             set_led_rgb(true, true, false); // Yellow
             break;
-        case 4:
+        case 3:
             set_led_rgb(true, false, true); // Magenta
+            break;
+        case 4:
+            set_led_rgb(true, false, false); // Red
             break;
         default:
             reset_leds();
