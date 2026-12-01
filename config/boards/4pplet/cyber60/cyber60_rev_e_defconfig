@@ -32,6 +32,9 @@ CONFIG_ZMK_RGB_UNDERGLOW_ON_START=n
 #NG Addition: Mouse Keys
 CONFIG_ZMK_POINTING=y
 
+#NG Addition: HID Indicators (for Caps Lock indicator)
+CONFIG_ZMK_HID_INDICATORS=y
+
 # Enable pinctrl
 CONFIG_PINCTRL=y
 
