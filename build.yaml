@@ -20,4 +20,3 @@ include:
     cmake-args: -DCONFIG_ZMK_STUDIO=y
   - board: cyber60@rev_d
   - board: cyber60@rev_e
-    shield: settings_reset
