@@ -61,8 +61,8 @@ static int led_listener(const zmk_event_t *eh) {
         case 0: set_underglow_color(120, 100, INDICATOR_BRI); break; // Green (Default)
         case 1: set_underglow_color(240, 100, INDICATOR_BRI); break; // Blue
         case 2: set_underglow_color(60,  100, INDICATOR_BRI); break; // Yellow
-        case 3: set_underglow_color(300, 100, INDICATOR_BRI); break; // Magenta
-        case 4: set_underglow_color(0,   100, INDICATOR_BRI); break; // Red
+        case 3: set_underglow_color(0,   100, INDICATOR_BRI); break; // Red
+        case 4: set_underglow_color(300, 100, INDICATOR_BRI); break; // Magenta
         default: restore_underglow(); return ZMK_EV_EVENT_BUBBLE;
     }
     k_timer_start(&ug_timer, K_MSEC(FLASH_TIMEOUT_MS), K_NO_WAIT);
