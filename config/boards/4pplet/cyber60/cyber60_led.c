@@ -93,8 +93,8 @@ int led_listener(const zmk_event_t *eh) {
             case 0: set_led_rgb(false, true, false); break; // Green
             case 1: set_led_rgb(false, false, true); break; // Blue
             case 2: set_led_rgb(true, true, false);  break; // Yellow
-            case 3: set_led_rgb(true, false, true);  break; // Magenta
-            case 4: set_led_rgb(true, false, false); break; // Red
+            case 3: set_led_rgb(true, false, false); break; // Red
+            case 4: set_led_rgb(true, false, true);  break; // Magenta; shifted it to pos 4 aka pos -1
             default: reset_leds(); break;
         }
         k_timer_start(&led_timer, K_SECONDS(LED_TIMEOUT_S), K_NO_WAIT);
