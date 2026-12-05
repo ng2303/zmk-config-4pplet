@@ -60,7 +60,7 @@ static int led_listener(const zmk_event_t *eh) {
     switch (profile_ev->index) {
         case 0: set_underglow_color(120, 100, INDICATOR_BRI); break; // Green (Default)
         case 1: set_underglow_color(180, 100, INDICATOR_BRI); break; // Pure cyan (matches false, true, true); changed from Blue
-        case 2: set_underglow_color(60,  100, INDICATOR_BRI); break; // Yellow
+        case 2: set_underglow_color(240,  100, INDICATOR_BRI); break; // Blue, changed from yellow
         case 3: set_underglow_color(0,   100, INDICATOR_BRI); break; // Red
         case 4: set_underglow_color(300, 100, INDICATOR_BRI); break; // Magenta
         default: restore_underglow(); return ZMK_EV_EVENT_BUBBLE;
