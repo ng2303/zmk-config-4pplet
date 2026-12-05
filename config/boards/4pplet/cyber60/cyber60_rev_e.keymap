@@ -54,8 +54,8 @@
 		    // | Esc/~ |  1  |  2  |  3  |  4  |  5  |  6  |  7  |  8  |  9  |  0  |  -  |  =  |  BKSP  |
 		    // |  TAB |  Q  |  W  |  E  |  R  |  T  |  Y  |  U  |  I  |  O  |  P  |  [  |  ]  |   "|"   |
 		    // | CAPS  |  A  |  S  |  D  |  F  |  G  |  H  |  J  |  K  |  L  |  ;  |  '  |none| ENTER   |
-		    // | SHIFT |none| Z |  X  |  C  |  V  |  B  |  N  |  M  |  ,  |  .  |  /  |    Shift   | FN |
-		    // |  LCTL  |  LALT  |  LWIN  | SPACE  | SPACE |    SPACE   |  FN   |  FN  |  RGUI  | RCTRL |
+		    // | SHIFT |none| Z |  X  |  C  |  V  |  B  |  N  |  M  |  ,  |  .  |  /  |    Shift   |RALT|
+		    // |  LCTL  |  LALT  |  LWIN  | SPACE  | SPACE |    SPACE   |  FN   |  FN  |  RALT  | RCTRL |
 		    // | Rotary | (<-- Rotary switch) ----------------------------------------------------------- 
 	bindings = <
 	&tilesc		 &kp NUM_1 	&kp NUM_2	&kp NUM_3 	&kp NUM_4 &kp NUM_5 &kp NUM_6 	&kp NUM_7 	&kp NUM_8 &kp NUM_9	&kp NUM_0	&kp MINUS	&kp EQL  	&none	&kp BKSP
