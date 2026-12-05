@@ -90,9 +90,9 @@ int led_listener(const zmk_event_t *eh) {
         bt_flash_active = true;
         k_timer_stop(&led_timer);
         switch (profile_ev->index) {
-            case 0: set_led_rgb(false, true, false); break; // Green
+            case 0: set_led_rgb(false, true, false); break; // Green, changed from red. Shifted everything up by one, green used to be case 1
             case 1: set_led_rgb(false, true, true); break; // Cyan, changed from Blue
-            case 2: set_led_rgb(true, true, false);  break; // Yellow
+            case 2: set_led_rgb(false, false, true);  break; // Blue, changed from Yellow
             case 3: set_led_rgb(true, false, false); break; // Red
             case 4: set_led_rgb(true, false, true);  break; // Magenta; shifted it to pos 4 aka pos -1
             default: reset_leds(); break;
