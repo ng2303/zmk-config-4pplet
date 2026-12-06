@@ -10,6 +10,7 @@
 
 
 #define FN1 1
+#define NUM 2
 
 
 
@@ -32,6 +33,12 @@
             #binding-cells = <0>;
             tapping-term-ms = <200>;
             bindings = <&none>,<&bt BT_CLR>,<&bt BT_CLR_ALL>;
+        };
+		td_num: tap_dance_num {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&none>, <&tog NUM>;
         };
     };
     macros {
@@ -56,14 +63,14 @@
 		// |  TAB |  Q  |  W  |  E  |  R  |  T  |  Y  |  U  |  I  |  O  |  P  |  [  |  ]  |   "|"   |
 		// | CAPS  |  A  |  S  |  D  |  F  |  G  |  H  |  J  |  K  |  L  |  ;  |  '  |none| ENTER   |
 		// | SHIFT |none| Z |  X  |  C  |  V  |  B  |  N  |  M  |  ,  |  .  |  /  |    Shift   |RALT|
-		// |  LCTL  |  LALT  |  LWIN  | SPACE  | SPACE |    SPACE   |  FN   |  FN  |  RALT  | RCTRL |
+		// |  LCTL  |  NUM  |  LWIN  |  SPACE  | SPACE |    SPACE   |  FN   |  FN  |  RALT  | RCTRL |
 		// | Rotary | (<-- Rotary switch) ----------------------------------------------------------- 
 	bindings = <
 	&tilesc		 &kp NUM_1 	&kp NUM_2	&kp NUM_3 	&kp NUM_4 &kp NUM_5 &kp NUM_6 	&kp NUM_7 	&kp NUM_8 &kp NUM_9	&kp NUM_0	&kp MINUS	&kp EQL  	&none	&kp BKSP
 	&kp TAB		 &kp   Q   	&kp   W   	&kp   E   	&kp   R   &kp   T   &kp   Y   	&kp   U   	&kp   I   &kp   O   &kp   P   	&kp LBKT 	&kp RBKT	&kp BSLH
 	&kp CLCK 	 &kp   A   	&kp   S   	&kp   D   	&kp   F   &kp   G   &kp   H   	&kp   J   	&kp   K   &kp   L   &kp  SCLN  	&kp  QUOT   &none		&kp RET
 	&kp LSFT 	 &none		&kp   Z   	&kp   X   	&kp   C   &kp   V   &kp   B   	&kp   N   	&kp   M   &kp  CMMA &kp  DOT  	&kp  FSLH	&kp RSFT 	&kp RALT
-	&kp LCTL 	 &kp LALT   &kp   LGUI				&kp SPC			&kp SPC			&kp  SPC  			 &mo FN1 &mo FN1 	&kp RALT	&kp RCTL		
+	&kp LCTL 	 &td_num   &kp   LGUI				&kp SPC			&kp SPC			&kp  SPC  			 &mo FN1 &mo FN1 	&kp RALT	&kp RCTL		
 	&kp C_PP
 			>;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
@@ -90,6 +97,28 @@
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
         };
+
+	    numpad_layer {
+            // Faux numpad layer (7, 8, 9 fall through from the base layer)
+            // ------------------------------------------------------------------------------------------
+            // | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS |
+            // | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS |  4   |  5   |  6   | TRNS | TRNS | TRNS | TRNS |
+            // | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS |  1   |  2   |  3   | TRNS | TRNS | TRNS | TRNS | TRNS |
+            // | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS |  0   | TRNS | TRNS | TRNS | TRNS | TRNS |
+            // | TRNS | TRNS | TRNS |     TRNS     | TRNS |     TRNS     | TRNS | TRNS | TRNS | TRNS |
+            // | TRNS | (<-- Rotary switch) -------------------------------------------------------------
+
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp N4  &kp N5  &kp N6  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &kp N1  &kp N2  &kp N3  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp N0  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans
+            >;
+
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+        };   
 
         extra1 {
             status = "reserved";
