@@ -38,7 +38,7 @@
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&none>, <&tog NUM>;
+            bindings = <&kp LALT>, <&tog NUM>;
         };
     };
     macros {
@@ -103,7 +103,7 @@
             // ------------------------------------------------------------------------------------------
             // | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS |
             // | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS |  4   |  5   |  6   | TRNS | TRNS | TRNS | TRNS |
-            // | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS |  1   |  2   |  3   | TRNS | TRNS | TRNS | TRNS | TRNS |
+            // | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS |  1   |  2   |  3   | TRNS | TRNS | TRNS | TRNS |
             // | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS |  0   | TRNS | TRNS | TRNS | TRNS | TRNS |
             // | TRNS | TRNS | TRNS |     TRNS     | TRNS |     TRNS     | TRNS | TRNS | TRNS | TRNS |
             // | TRNS | (<-- Rotary switch) -------------------------------------------------------------
@@ -111,7 +111,7 @@
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp N4  &kp N5  &kp N6  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &kp N1  &kp N2  &kp N3  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp N1  &kp N2  &kp N3  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp N0  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans
